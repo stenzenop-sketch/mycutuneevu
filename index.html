@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 6 Months, Beautiful! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Our playful pink color palette */
+            --bg-color: #FFF0F5; /* LavenderBlush - very soft pink */
+            --main-pink: #FF69B4; /* Hot Pink */
+            --dark-pink: #C71585; /* MediumVioletRed */
+            --button-yes: #4CAF50; /* A cute green for YES */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-pink);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* --- STAGE 1: THE FLOODING 'I LOVE YOU's --- */
+        /* This creates the grid of 'I Love You' in the background */
+        .grid-wrapper {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            opacity: 0.15; /* Makes them very faint, like a texture */
+            pointer-events: none;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .grid-text {
+            color: var(--main-pink);
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* --- STAGE 2: THE MAIN CONTENT --- */
+        .main-container {
+            z-index: 10; /* Keeps this above the background text */
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(5px); /* Cute glassmorphism effect */
+            width: 80%;
+            max-width: 600px;
+        }
+
+        /* The big "I LOVE YOU" */
+        h1.main-ily {
+            font-family: 'Pacifico', cursive;
+            font-size: 5rem;
+            color: var(--main-pink);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        /* The question "do you love me" */
+        p.question {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        /* Container for the 2 YES buttons */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Styling for the YES buttons */
+        .yes-button {
+            background-color: var(--button-yes);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- THE FINAL STAGE: 'SOO MUCCHHHH' FLOOD --- */
+        /* This section is hidden initially and shown after YES is clicked */
+        .soomuch-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 111, 180, 0.9); /* Deep pink overlay */
+            color: white;
+            display: none; /* HIDE AT START */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+            text-align: center;
+        }
+
+        .soomuch-overlay.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* The 'BIG' final "I LOVE YOU SO MUCH" */
+        .final-big-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 6rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .final-sub-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* --- OTHER TEXT DECORATIONS --- */
+        /* The anniversary wish */
+        .anniversary-wish {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+        }
+
+        /* "you can't say no" warning */
+        .warning-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--main-pink);
+            opacity: 0.7;
+        }
+
+        /* Responsive adjustments for mobile */
+        @media (max-width: 600px) {
+            h1.main-ily { font-size: 3.5rem; }
+            .p.question { font-size: 1.4rem; }
+            .yes-button { padding: 10px 30px; font-size: 1.2rem; }
+            .final-big-text { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-wrapper">
+        </div>
+
+    <div class="main-container">
+        <p class="anniversary-wish">Happy 6 Months!</p>
+        <p style="margin-bottom: 20px;">to my absolute favorite person</p>
+        
+        <h1 class="main-ily">I Love You</h1>
+        
+        <p class="question">do you love me?</p>
+        
+        <div class="button-group">
+            <button class="yes-button" id="yes1">YES!</button>
+            <button class="yes-button" id="yes2">YES!</button>
+        </div>
+
+        <p class="warning-text">(psst: you can't say no!)</p>
+    </div>
+
+    <div class="soomuch-overlay" id="finalOverlay">
+        <h2 class="final-big-text">I LOVE YOU</h2>
+        <p class="final-sub-text">SOO MUCCHHHH!!! 💖💖💖</p>
+    </div>
+
+    <script>
+        // 1. POPULATE THE BACKGROUND GRID (STAGE 1)
+        const gridWrapper = document.querySelector('.grid-wrapper');
+        // We calculate how many text blocks to add based on screen size (rough estimate)
+        const textCount = 200; 
+
+        for (let i = 0; i < textCount; i++) {
+            const p = document.createElement('p');
+            p.classList.add('grid-text');
+            p.textContent = 'I Love You';
+            gridWrapper.appendChild(p);
+        }
+
+        // 2. HANDLE THE BUTTON CLICKS (STAGE 2 -> STAGE 3)
+        const finalOverlay = document.getElementById('finalOverlay');
+        const yesButtons = document.querySelectorAll('.yes-button');
+
+        // Add the same action to both YES buttons
+        yesButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // When clicked, reveal the final overlay
+                finalOverlay.classList.add('visible');
+            });
+        });
+    </script>
+</body>
+</html>
